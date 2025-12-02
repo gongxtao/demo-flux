@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flux Kontext 克隆页面</title>
+  <link rel="preconnect" href="https://flux1.ai">
+  <link rel="preconnect" href="https://s.magicaitool.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="banner__content">
+      <span class="banner__highlight">Black Friday Annual Sale!</span>
+      <span>Get 50% off</span>
+      <a class="banner__link" href="https://flux1.ai/price" target="_blank" rel="noopener">Claim Now →</a>
+      <button class="banner__dismiss" id="bannerDismiss" aria-label="Dismiss">×</button>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#">
+        <img class="brand__logo" src="https://flux1.ai/logo.svg" alt="Flux.1 AI Logo">
+        <span class="brand__name">Flux.1 AI</span>
+      </a>
+      <nav class="nav nav--desktop">
+        <a href="#" class="nav__link">Home</a>
+      </nav>
+      <div class="header__actions">
+        <button class="btn btn--dark">Sign In</button>
+        <button class="icon-btn" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main">
+      <section class="section">
+        <h2 class="section__title">Flux Kontext</h2>
+
+        <div class="card card--rounded grid grid--2">
+          <div class="form">
+            <div class="form__group">
+              <div class="label label--row">
+                <span>Image (Optional)</span>
+                <div class="label__right"><button class="badge-btn" id="urlBtn">URL</button></div>
+              </div>
+              <div class="uploader">
+                <div class="uploader__drop">
+                  <svg class="uploader__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="14" rx="2"></rect><path d="M8 13l4-4 4 4"></path><path d="M12 9v8"></path></svg>
+                  <div>Drag &amp; drop or <a id="browseLink" href="#">browse</a></div>
+                  <div>PNG, JPG, JPEG or WEBP (max 10MB each)</div>
+                  <div>Support multiple images</div>
+                </div>
+                <input type="file" id="fileInput" multiple accept="image/png,image/jpeg,image/webp" />
+                <div class="uploader__list" id="fileList"></div>
+              </div>
+            </div>
+
+            <div class="form__group" id="urlGroup" style="display:none">
+              <label class="label">URL</label>
+              <input type="url" id="imageUrl" class="input" placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div class="form__group">
+              <div class="label label--row"><span>Prompt</span><div class="label__right"><span style="color:#6b7280;font-size:13px">Translate</span><div class="switch switch--blue"><input type="checkbox" id="translateSwitch"><div class="switch__knob"></div></div></div></div>
+              <textarea id="prompt" class="textarea" rows="3" placeholder="Describe how your image should look like..."></textarea>
+              <div class="chips" id="chips">
+                <button class="chip">Translate</button>
+                <button class="chip">Restore Image</button>
+                <button class="chip">Change Haircut</button>
+                <button class="chip">Portrait Series</button>
+                <button class="chip">Remove Watermark</button>
+              </div>
+            </div>
+
+            <div class="form__group">
+              <label class="label">Image Dimensions</label>
+              <div class="tiles" id="tilesRatio">
+                <button class="tile tile--active" data-value="match"><div class="tile__inner"></div>Match Input</button>
+                <button class="tile" data-value="2:3">2:3</button>
+                <button class="tile" data-value="16:9">16:9</button>
+                <button class="tile" data-value="1:1">1:1</button>
+                <button class="tile" data-value="9:16">9:16</button>
+              </div>
+              <div class="tiles tiles--extra" id="tilesExtra" style="display:none">
+                <button class="tile" data-value="3:2">3:2</button>
+                <button class="tile" data-value="9:21">9:21</button>
+                <button class="tile" data-value="4:5">4:5</button>
+                <button class="tile" data-value="21:9">21:9</button>
+                <button class="tile" data-value="3:4">3:4</button>
+                <button class="tile" data-value="4:3">4:3</button>
+                <button class="tile" data-value="1:2">1:2</button>
+                <button class="tile" data-value="2:1">2:1</button>
+                <button class="tile" data-value="5:4">5:4</button>
+              </div>
+              <div class="more-toggle" id="dimensionsToggle"><span class="chevron"></span><span id="dimensionsToggleText">More Options</span></div>
+              <input type="hidden" id="ratioValue" value="match">
+            </div>
+
+            <div class="more" id="moreOptions">
+              <div class="form__group">
+                <label class="label">Model</label>
+                <div class="options">
+                  <label class="option"><input type="radio" name="model" value="pro" checked> Pro</label>
+                  <label class="option"><input type="radio" name="model" value="max"> Max</label>
+                </div>
+              </div>
+              <div class="form__group">
+                <label class="label">Number of Images</label>
+                <div class="segmented" id="countSeg">
+                  <div class="seg active" data-value="1">1</div>
+                  <div class="seg" data-value="2">2</div>
+                  <div class="seg" data-value="3">3</div>
+                  <div class="seg" data-value="4">4</div>
+                  <div class="seg" data-value="5">5</div>
+                </div>
+                <input type="hidden" id="countValue" value="1">
+              </div>
+              <div class="form__group">
+                <label class="label">Seed</label>
+                <input id="seed" class="input" placeholder="可选">
+              </div>
+              <div class="form__group">
+                <div class="label label--row"><span>Watermark</span><div class="label__right"><div class="switch"><input type="checkbox" id="watermark"><div class="switch__knob"></div></div></div></div>
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button id="generate" class="btn btn--gradient">Generate</button>
+              <span class="credits">6 Credits</span>
+            </div>
+          </div>
+
+          <div class="result">
+            <h3 class="result__title">Flux Kontext Result</h3>
+            <div class="result__time">Result Time 30s – 1min</div>
+            <div class="compare" id="compare" style="--pos:50%">
+              <img class="compare__img" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before-1.webp" alt="Before">
+              <img class="compare__img compare__img--after" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after-1.webp" alt="After" id="afterImg">
+              <div class="compare__divider" id="compareDivider" role="separator" aria-label="Drag to compare" aria-orientation="vertical"></div>
+              <div class="compare__label compare__label--left">Before</div>
+              <div class="compare__label compare__label--right">After</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Flux Kontext Examples</h2>
+        <div class="examples">
+          <div class="example">
+            <div class="compare compare--example" style="--pos:50%">
+              <img class="compare__img" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before.webp" alt="Before">
+              <img class="compare__img compare__img--after" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after.webp" alt="After">
+              <div class="compare__divider" role="separator" aria-label="Drag to compare" aria-orientation="vertical"></div>
+              <div class="compare__label compare__label--left">Before</div>
+              <div class="compare__label compare__label--right">After</div>
+            </div>
+            <div class="example__caption">Restyle this person as anime.</div>
+          </div>
+          <div class="example">
+            <div class="compare compare--example" style="--pos:50%">
+              <img class="compare__img" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before-1.webp" alt="Before">
+              <img class="compare__img compare__img--after" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after-1.webp" alt="After">
+              <div class="compare__divider" role="separator" aria-label="Drag to compare" aria-orientation="vertical"></div>
+              <div class="compare__label compare__label--left">Before</div>
+              <div class="compare__label compare__label--right">After</div>
+            </div>
+            <div class="example__caption">Change Hair Color To Icy Silver.</div>
+          </div>
+          <div class="example">
+            <div class="compare compare--example" style="--pos:50%">
+              <img class="compare__img" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before-2.webp" alt="Before">
+              <img class="compare__img compare__img--after" src="https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after-2.webp" alt="After">
+              <div class="compare__divider" role="separator" aria-label="Drag to compare" aria-orientation="vertical"></div>
+              <div class="compare__label compare__label--left">Before</div>
+              <div class="compare__label compare__label--right">After</div>
+            </div>
+            <div class="example__caption">Remove the gray kitten from the image.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section__title">Flux Kontext FAQ</h2>
+        <div class="faq">
+          <details class="faq__item" open>
+            <summary>What is Flux Kontext (also known as Flux Context)?</summary>
+            <ul>
+              <li>Family of AI Models: Dev, Pro, Max</li>
+              <li>Revolutionary Image Editing</li>
+              <li>Simplified Instructions: tell it what to change</li>
+              <li>Natural Language Understanding</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>How does Flux Kontext work?</summary>
+            <ul>
+              <li>Advanced AI Understanding</li>
+              <li>Upload image + command (e.g., change car color to red)</li>
+              <li>Precise Edits, preserves other content</li>
+              <li>Surgical Precision, step-by-step edits</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>What types of images can I use?</summary>
+            <ul>
+              <li>Photos, drawings, paintings, digital art</li>
+              <li>Use clear images with good lighting</li>
+              <li>Consistency across edits, preserves text styling</li>
+              <li>Precise object-level modifications</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>Is Flux Kontext free to use?</summary>
+            <ul>
+              <li>Free access</li>
+              <li>10 credits for registered users</li>
+              <li>6 credits per use</li>
+              <li>Subscription for more credits</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>How do I write effective instructions?</summary>
+            <ul>
+              <li>Use Clear Action Verbs</li>
+              <li>Be Specific</li>
+              <li>Use quotes for text edits</li>
+              <li>Start Simple, build complexity</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>Common use cases</summary>
+            <ul>
+              <li>Quick Edits</li>
+              <li>Character Consistency</li>
+              <li>Product Visualization</li>
+              <li>Brand Asset Adaptation</li>
+              <li>Iterative Design Exploration</li>
+              <li>Style Transfer</li>
+            </ul>
+          </details>
+          <details class="faq__item">
+            <summary>Tips for optimal results</summary>
+            <ol>
+              <li>Start with High-Quality Source Images</li>
+              <li>Make One Change at a Time</li>
+              <li>Provide Specific Instructions</li>
+              <li>Use Quotation Marks for Text Edits</li>
+              <li>Add "while maintaining" or "keeping"</li>
+              <li>Build Complex Edits Iteratively</li>
+            </ol>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

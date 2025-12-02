@@ -1,0 +1,115 @@
+{
+  "page": {
+    "title": "Flux Kontext"
+  },
+  "prompt": {
+    "chips": ["Translate", "Restore Image", "Change Haircut", "Portrait Series", "Remove Watermark"]
+  },
+  "examples": {
+    "items": [
+      {
+        "before": "https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before.webp",
+        "after": "https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after.webp",
+        "caption": "Restyle this person as anime."
+      },
+      {
+        "before": "https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before-1.webp",
+        "after": "https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after-1.webp",
+        "caption": "Change Hair Color To Icy Silver."
+      },
+      {
+        "before": "https://s.magicaitool.com/flux-ai/flux-kontext/showcase/before-2.webp",
+        "after": "https://s.magicaitool.com/flux-ai/flux-kontext/showcase/after-2.webp",
+        "caption": "Remove the gray kitten from the image."
+      }
+    ]
+  },
+  "faq": {
+    "intro": "Have a different question and can’t find the answer you’re looking for? Reach out to our support team by",
+    "introLinkText": "sending us an email",
+    "items": [
+      {
+        "title": "What is Flux Kontext (also known as Flux Context)?",
+        "points": [
+          "Overview of Flux Kontext (Flux Context)",
+          "Family of AI Models: Flux Kontext is a new family of AI models available in three versions: [Dev], [Pro], and [Max].",
+          "Revolutionary Image Editing: This model revolutionizes the image editing process.",
+          "Simplified Instructions: Instead of describing what you want to create, you simply tell it what you want to change.",
+          "Natural Language Understanding: It understands natural language instructions and makes precise edits while keeping everything else exactly the same."
+        ]
+      },
+      {
+        "title": "How does Flux Kontext work?",
+        "points": [
+          "Advanced AI Understanding: Flux Kontext uses advanced AI to comprehend both your image and editing instructions.",
+          "Image Upload and Commands: When you upload an image and provide a command like ‘change the car color to red’, it analyzes the scene.",
+          "Precise Edits: It identifies the image and changes only what the command specifies while preserving everything else.",
+          "Surgical Precision: This level of precision allows you to build complex edits step by step."
+        ]
+      },
+      {
+        "title": "What types of images can I use with Flux Kontext?",
+        "points": [
+          "Flux Kontext Image Compatibility and Best Practices",
+          "Supported Image Types: Flux Kontext works with most image types, including photos, drawings, paintings, and digital art.",
+          "Use Clear Images: For best results, select images with good lighting and clarity.",
+          "Consistency Across Edits: The model excels at maintaining consistency in edits and preserving text styling.",
+          "Precise Changes: It allows for making precise object-level modifications."
+        ]
+      },
+      {
+        "title": "Is Flux Kontext free to use?",
+        "points": [
+          "Free Access: Yes, Flux Kontext is available for free!",
+          "Credits for Registered Users: We offer 10 credits to registered users.",
+          "Cost per Use: Using Flux Kontext requires only 6 credits, allowing you to experience it at no cost.",
+          "Subscription Plans: If you need more creative capabilities, you can subscribe to our plans for additional credits."
+        ]
+      },
+      {
+        "title": "How do I write effective instructions for Flux Kontext?",
+        "points": [
+          "Guidelines for Effective Edits",
+          "Use Clear Action Verbs: Utilize verbs like 'change', 'add', 'remove', or 'replace'.",
+          "Be Specific: Clearly state what you want to modify. For example, instead of saying 'make it better', specify 'change the wall color to blue'.",
+          "Text Edits: Use quotation marks for text changes, e.g., 'Replace SALE with SOLD'.",
+          "Start Simple: Begin with straightforward edits and gradually build complexity step by step."
+        ]
+      },
+      {
+        "title": "How does Flux Kontext compare to other editing tools?",
+        "points": [
+          "Unique Features of Flux Kontext",
+          "Distinct from Traditional AI Tools: Flux Kontext stands apart from traditional AI tools that regenerate entire images.",
+          "Precise Editing Capabilities: With Flux Kontext's precise editing capabilities, you can make targeted edits while preserving everything else.",
+          "Fast Results: Flux Kontext delivers results in just 6-12 seconds per edit, with superior accuracy in following instructions.",
+          "Consistency Across Edits: The model excels at maintaining consistency across multiple edits, preserving text styling, and handling complex transformations naturally."
+        ]
+      },
+      {
+        "title": "What are some common use cases for Flux Kontext?",
+        "points": [
+          "Flux Kontext's Powerful Editing Capabilities",
+          "Quick Edits: Changing colors, styles, or text.",
+          "Character Consistency: Maintaining subjects when moving between scenes.",
+          "Product Visualization: Visualizing products in different contexts.",
+          "Brand Asset Adaptation: Adapting assets across various media.",
+          "Iterative Design Exploration: Exploring designs iteratively.",
+          "Style Transfer: Preserving content structure while applying style transfer."
+        ]
+      },
+      {
+        "title": "How can I get the best results from Flux Kontext?",
+        "points": [
+          "Tips for Optimal Results with Flux Kontext",
+          "Start with High-Quality Source Images: Use clear and detailed images in Flux Kontext.",
+          "Make One Change at a Time: Focus on single edits instead of complex multi-part changes.",
+          "Provide Specific Instructions: Clearly state what you want to change and what to preserve.",
+          "Use Quotation Marks for Text Edits: Enclose text changes in quotation marks in Flux Kontext.",
+          "Add Phrases to Prevent Unwanted Changes: Use 'while maintaining' or 'keeping' to avoid undesired modifications.",
+          "Build Complex Edits Iteratively: Tackle edits step-by-step instead of attempting everything at once."
+        ]
+      }
+    ]
+  }
+}
